@@ -1,0 +1,6 @@
+.product-carousel {
+  display: flex;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  gap: 16px;
+}

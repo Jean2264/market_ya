@@ -4,10 +4,10 @@ function HomeSection({ seccion }) {
   switch (seccion.tipo) {
     case "BENEFICIOS":
       return (
-        <seccion className="home-section">
+        <section className="home-section">
           <h2>{seccion.titulo}</h2>
           <p>seccion de beneficios</p>
-        </seccion>
+        </section>
       );
 
     case "PRODUCTOS_NUEVOS":
