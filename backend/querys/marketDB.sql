@@ -1,155 +1,91 @@
-CREATE TABLE Categoria(
-IdCategoria SERIAL PRIMARY KEY,
-CodCategoria VARCHAR(8) UNIQUE NOT NULL,
-Nombre VARCHAR(100) NOT NULL,
-MostrarEnHome BOOLEAN NOT NULL DEFAULT TRUE,
-Estado BOOLEAN NOT NULL DEFAULT TRUE,
-OrdenHome INTEGER
-)
-
-INSERT INTO Categoria
-    (CodCategoria, Nombre, MostrarEnHome, Estado, OrdenHome)
-VALUES
-    ('CAT00001', 'Electrónica', TRUE, TRUE, 1),
-    ('CAT00002', 'Hogar', TRUE, TRUE, 2),
-    ('CAT00003', 'Indumentaria', TRUE, TRUE, 3),
-    ('CAT00004', 'Deportes', TRUE, TRUE, 4),
-    ('CAT00005', 'Belleza', TRUE, TRUE, 5);
-
-	select * from Cate
-
-CREATE TABLE Subcategoria(
-IdSubcategoria SERIAL PRIMARY KEY,
-CategoriaId INTEGER UNIQUE,
-CodSubcategoria VARCHAR(8),
-Nombre VARCHAR(100) NOT NULL,
-Orden INTEGER,
-Estado BOOLEAN OT 
-
-)
-
-
-CREATE TABLE Beneficio
-(
-    IdBeneficio SERIAL PRIMARY KEY,
-    Titulo VARCHAR(100) NOT NULL,
-    Descripcion VARCHAR(200),
-    Imagen VARCHAR(500),
-    OrdenHome INTEGER NOT NULL,
-    Estado BOOLEAN NOT NULL DEFAULT TRUE
+CREATE TABLE beneficio (
+    idbeneficio SERIAL PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    descripcion VARCHAR(200),
+    imagen VARCHAR(500),
+    ordenhome INTEGER NOT NULL,
+    estado BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-
-INSERT INTO Beneficio
-(Titulo, Descripcion, Imagen, OrdenHome)
-VALUES
-(
-    'ENVÍOS',
-    'A todo el país',
-    '/uploads/benefit/enviado.png',
-    1
-),
-(
-    'HASTA 6 CUOTAS',
-    'Sin interés',
-    '/uploads/benefit/tarjeta.png',
-    2
-),
-(
-    'GARANTÍA',
-    'De satisfacción',
-    '/uploads/benefit/seguro-de-calidad.png',
-    3
-),
-(
-    'CAMBIOS',
-    'Sin cargos',
-    '/uploads/benefit/cambio.png',
-    4
-),
-(
-    'ATENCIÓN',
-    'Personalizada',
-    '/uploads/benefit/atencion-al-cliente.png',
-    5
+CREATE TABLE categoria (
+    idcategoria SERIAL PRIMARY KEY,
+    codcategoria VARCHAR(8) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    mostrarenhome BOOLEAN NOT NULL DEFAULT TRUE,
+    estado BOOLEAN NOT NULL DEFAULT TRUE,
+    ordenhome INTEGER,
+    imagen VARCHAR(500)
 );
 
-delete  from Beneficio
-
-update Beneficio
-set Titulo='Envios' where IdBeneficio=1
-
-
-
-CREATE TABLE SeccionHome
-(
-    IdSeccion SERIAL PRIMARY KEY,
-    Titulo VARCHAR(150) NOT NULL,
-    Tipo VARCHAR(50) NOT NULL,
-    OrdenHome INTEGER NOT NULL,
-    MostrarEnHome BOOLEAN NOT NULL DEFAULT TRUE,
-    Estado BOOLEAN NOT NULL DEFAULT TRUE
+CREATE TABLE marca (
+    idmarca SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    descripcion VARCHAR(200),
+    detalles VARCHAR(1000),
+    imagen VARCHAR(500),
+    estado BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-
-INSERT INTO SeccionHome
-(
-    Titulo,
-    Tipo,
-    OrdenHome,
-    MostrarEnHome
-)
-VALUES
-(
-    'PRODUCTOS NUEVOS',
-    'PRODUCTOS_NUEVOS',
-    1,
-    TRUE
-),
-(
-    'LO MEJOR EN TECNOLOGÍA',
-    'PRODUCTOS_CATEGORIA',
-    2,
-    TRUE
-),
-(
-    'MARCAS DESTACADAS',
-    'MARCAS',
-    3,
-    TRUE
-),
-(
-    'BENEFICIOS',
-    'BENEFICIOS',
-    4,
-    TRUE
+CREATE TABLE subcategoria (
+    idsubcategoria SERIAL PRIMARY KEY,
+    categoriaid INTEGER NOT NULL
+        REFERENCES categoria(idcategoria),
+    codsubcategoria VARCHAR(8) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    orden INTEGER,
+    estado BOOLEAN NOT NULL DEFAULT TRUE,
+    imagen VARCHAR(500)
 );
 
-update SeccionHome
-set OrdenHome=2 WHERE IdSeccion= 1
-SELECT *
-FROM SeccionHome
-ORDER BY OrdenHome;
+select * from subcategoria
 
-
-
-CREATE TABLE SeccionProducto
-(
-    IdSeccionProducto SERIAL PRIMARY KEY,
-
-    SeccionId INTEGER NOT NULL,
-    ProductoId INTEGER NOT NULL,
-
-    Orden INTEGER NOT NULL DEFAULT 1,
-
-    CONSTRAINT FK_SeccionProducto_Seccion
-        FOREIGN KEY (SeccionId)
-        REFERENCES SeccionHome(IdSeccion),
-
-    CONSTRAINT FK_SeccionProducto_Producto
-        FOREIGN KEY (ProductoId)
-        REFERENCES Producto(IdProducto),
-
-    CONSTRAINT UQ_SeccionProducto
-        UNIQUE (SeccionId, ProductoId)
+CREATE TABLE producto (
+    idproducto SERIAL PRIMARY KEY,
+    subcategoriaid INTEGER NOT NULL
+        REFERENCES subcategoria(idsubcategoria),
+    marcaid INTEGER NOT NULL
+        REFERENCES marca(idmarca),
+    codproducto VARCHAR(8) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion VARCHAR(200),
+    detalles VARCHAR(500),
+    precio NUMERIC(10,2) NOT NULL,
+    porcentajedescuento NUMERIC(5,2),
+    estado BOOLEAN NOT NULL DEFAULT TRUE,
+    fechaalta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+select * from producto
+
+CREATE TABLE imagenproducto (
+    idimagen SERIAL PRIMARY KEY,
+    productoid INTEGER NOT NULL
+        REFERENCES producto(idproducto),
+    ruta VARCHAR(500) NOT NULL,
+    orden INTEGER,
+    estado BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+select * from imagenproducto
+
+CREATE TABLE stock (
+    idstock SERIAL PRIMARY KEY,
+    productoid INTEGER NOT NULL UNIQUE
+        REFERENCES producto(idproducto),
+    cantidaddisponible INTEGER DEFAULT 0
+);
+
+select * from stock
+
+
+CREATE TABLE seccionhome (
+    idseccion SERIAL PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    ordenhome INTEGER NOT NULL,
+    mostrarenhome BOOLEAN NOT NULL DEFAULT TRUE,
+    estado BOOLEAN NOT NULL DEFAULT TRUE,
+    grupohome VARCHAR(30) NOT NULL DEFAULT 'PRODUCTOS'
+);
+
+select * from seccionhome 

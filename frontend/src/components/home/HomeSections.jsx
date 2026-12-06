@@ -1,9 +1,8 @@
 import "./HomeSections.css";
 import { useEffect, useState } from "react";
+import { obtenerSeccionesHome } from "../../services/seccionService";
 import HomeSection from "./HomeSection";
-import * as seccionesService from "../../services/seccionService.js";
 
-const TIPOS_FIJOS = ["CARRUSEL_PRINCIPAL", "BENEFICIOS", "MARCAS"];
 function HomeSections() {
   const [secciones, setSecciones] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,10 +11,10 @@ function HomeSections() {
   useEffect(() => {
     async function cargarSecciones() {
       try {
-        const data = await seccionesService.obtenerSeccionesHome();
+        const data = await obtenerSeccionesHome();
         setSecciones(data);
       } catch (error) {
-        setError("Error al cargar las secciones");
+        setError(error.message);
       } finally {
         setLoading(false);
       }
@@ -24,30 +23,27 @@ function HomeSections() {
     cargarSecciones();
   }, []);
 
-  if (loading) {
-    return <p>Cargando secciones...</p>;
-  }
+  if (loading) return <p>Cargando secciones...</p>;
+  if (error) return <p>{error}</p>;
 
-  if (error) {
-    return <p>{error}</p>;
-  }
+  const tiposFijos = ["BENEFICIOS", "MARCAS"];
 
-  //secciones que siempre aparecen en el home
-  const seccionesFijas = TIPOS_FIJOS.map((tipo) =>
-    secciones.find((seccion) => seccion.tipo === tipo),
-  ).filter(Boolean); //filtra los undefined
+  const seccionesFijas = tiposFijos
+    .map((tipo) => secciones.find((seccion) => seccion.tipo === tipo))
+    .filter(Boolean);
 
-  //secciones de productos: el admin define el orden
   const seccionesProductos = secciones
-    .filter((seccion) => seccion.tipo === "PRODUCTOS")
-    .sort((a, b) => a.orden - b.orden);
+    .filter((seccion) =>
+      ["PRODUCTOS_NUEVOS", "PRODUCTOS_CATEGORIA"].includes(seccion.tipo),
+    )
+    .sort((a, b) => a.ordenhome - b.ordenhome);
 
   const seccionesParaMostrar = [...seccionesFijas, ...seccionesProductos];
 
   return (
-    <div className="home-sections">
+    <div>
       {seccionesParaMostrar.map((seccion) => (
-        <HomeSection key={seccion.id} seccion={seccion} />
+        <HomeSection key={seccion.idseccion} seccion={seccion} />
       ))}
     </div>
   );
