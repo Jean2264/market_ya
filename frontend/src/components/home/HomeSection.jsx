@@ -1,4 +1,5 @@
 import "./HomeSection.css";
+import ProductSection from "./ProductSection";
 
 function HomeSection({ seccion }) {
   switch (seccion.tipo) {
@@ -27,14 +28,11 @@ function HomeSection({ seccion }) {
       );
 
     case "PRODUCTOS":
-      return (
-        <section className="home-section">
-          <h2>{seccion.titulo}</h2>
-          <p>Aquí irá el carrusel de productos</p>
-        </section>
-      );
+      return <ProductSection seccion={seccion} />;
 
     default:
       return null;
   }
 }
+
+export default HomeSection;

@@ -26,16 +26,14 @@ function HomeSections() {
   if (loading) return <p>Cargando secciones...</p>;
   if (error) return <p>{error}</p>;
 
-  const tiposFijos = ["BENEFICIOS", "MARCAS"];
+  const tiposFijos = ["CARRUSEL_PRINCIPAL", "BENEFICIOS", "MARCAS"];
 
   const seccionesFijas = tiposFijos
     .map((tipo) => secciones.find((seccion) => seccion.tipo === tipo))
     .filter(Boolean);
 
   const seccionesProductos = secciones
-    .filter((seccion) =>
-      ["PRODUCTOS_NUEVOS", "PRODUCTOS_CATEGORIA"].includes(seccion.tipo),
-    )
+    .filter((seccion) => seccion.tipo === "PRODUCTOS")
     .sort((a, b) => a.ordenhome - b.ordenhome);
 
   const seccionesParaMostrar = [...seccionesFijas, ...seccionesProductos];
