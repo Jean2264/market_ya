@@ -3,7 +3,7 @@ import { useRef, useState, useEffect } from "react";
 
 import BenefitCard from "./BenefitCard";
 
-function BenefitCarousel({ beneficios }) {
+function BenefitCarousel({ beneficios = [] }) {
   const carouselRef = useRef(null);
 
   const [enInicio, setEnInicio] = useState(true);

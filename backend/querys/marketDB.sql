@@ -7,6 +7,8 @@ CREATE TABLE beneficio (
     estado BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+select * from beneficio
+
 CREATE TABLE categoria (
     idcategoria SERIAL PRIMARY KEY,
     codcategoria VARCHAR(8) NOT NULL UNIQUE,
@@ -52,6 +54,43 @@ VALUES
 ('Razer', 'Marca de periféricos y accesorios gaming.', NULL, NULL, TRUE),
 ('Garnier', 'Marca de productos de cuidado personal.', NULL, NULL, TRUE);
 
+UPDATE marca
+SET imagen = CASE LOWER(nombre)
+    WHEN 'adidas'   THEN '/uploads/brands/adidas.png'
+    WHEN 'apple'    THEN '/uploads/brands/apple.png'
+    WHEN 'dell'     THEN '/uploads/brands/dell.png'
+    WHEN 'hp'       THEN '/uploads/brands/hp.png'
+    WHEN 'lenovo'   THEN '/uploads/brands/lenovo.png'
+    WHEN 'lg'       THEN '/uploads/brands/lg.png'
+    WHEN 'logitech' THEN '/uploads/brands/logitech.png'
+    WHEN 'nike'     THEN '/uploads/brands/nike.png'
+    WHEN 'philips'  THEN '/uploads/brands/philips.png'
+    WHEN 'puma'     THEN '/uploads/brands/puma.png'
+    WHEN 'samsung'  THEN '/uploads/brands/samsung.png'
+    WHEN 'sony'     THEN '/uploads/brands/sony.png'
+    WHEN 'xiaomi'   THEN '/uploads/brands/xiaomi.png'
+END
+WHERE LOWER(nombre) IN (
+    'adidas',
+    'apple',
+    'dell',
+    'hp',
+    'lenovo',
+    'lg',
+    'logitech',
+    'nike',
+    'philips',
+    'puma',
+    'samsung',
+    'sony',
+    'xiaomi'
+);
+
+SELECT nombre, imagen
+FROM marca
+ORDER BY nombre ASC;
+
+
 INSERT INTO marca (nombre, estado)
 VALUES
 ('JBL', TRUE),
@@ -77,13 +116,12 @@ select * from subcategoria
 
 SELECT
     s.idsubcategoria,
-    s.codsubcategoria,
     s.nombre AS subcategoria,
     c.nombre AS categoria
 FROM subcategoria s
 INNER JOIN categoria c
-    ON c.idcategoria = s.categoriaid
-ORDER BY c.idcategoria, s.orden;
+    ON s.categoriaid = c.idcategoria
+ORDER BY c.nombre, s.nombre;
 
 INSERT INTO subcategoria
 (categoriaid, codsubcategoria, nombre, orden, estado, imagen)
@@ -188,3 +226,217 @@ ORDER BY c.idcategoria, s.orden;
 SELECT idmarca, nombre
 FROM marca
 ORDER BY nombre;
+
+
+
+
+
+BEGIN;
+
+-- ==========================================
+-- MARKETYA - CARGA INICIAL DE 15 PRODUCTOS
+-- ==========================================
+
+-- Verificar que existan las marcas necesarias.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT nombre
+        FROM (VALUES
+            ('JBL'), ('Samsung'), ('Philips'),
+            ('Novohome'), ('Adidas'), ('Nike'),
+            ('Garnier')
+        ) AS requeridas(nombre)
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM marca m
+            WHERE LOWER(m.nombre) = LOWER(requeridas.nombre)
+        )
+    ) THEN
+        RAISE EXCEPTION
+        'Falta alguna marca requerida. Revisar la tabla marca.';
+    END IF;
+
+    IF EXISTS (
+        SELECT nombre
+        FROM (VALUES
+            ('Auriculares'), ('Parlantes'), ('Monitores'),
+            ('Cocina'), ('Iluminación'), ('Calzado'),
+            ('Fútbol'), ('Cuidado facial'), ('Cuidado capilar')
+        ) AS requeridas(nombre)
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM subcategoria s
+            WHERE LOWER(s.nombre) = LOWER(requeridas.nombre)
+        )
+    ) THEN
+        RAISE EXCEPTION
+        'Falta alguna subcategoría requerida.';
+    END IF;
+END $$;
+
+WITH datos AS (
+
+    VALUES
+
+    -- ELECTRÓNICA
+
+    ('PRO00001', 'Auriculares JBL Wave Beam 2 TWS',
+     'Auriculares inalámbricos JBL con Bluetooth.',
+     'Diseño in-ear, conexión Bluetooth y estuche de carga.',
+     94939.00, 39.00, 'Auriculares', 'JBL', 12),
+
+    ('PRO00002', 'Monitor Samsung S3 24 pulgadas',
+     'Monitor Samsung de 24 pulgadas para uso diario y gaming.',
+     'Resolución Full HD, panel IPS y frecuencia de 100 Hz.',
+     170999.00, 31.00, 'Monitores', 'Samsung', 8),
+
+    ('PRO00003', 'Parlante JBL Boombox 3',
+     'Parlante portátil JBL con sonido potente.',
+     'Conectividad Bluetooth, resistencia IP67 y batería de larga duración.',
+     785699.00, 44.00, 'Parlantes', 'JBL', 5),
+
+    -- HOGAR
+
+    ('PRO00004', 'Freidora de aire Novohome 8.5 L',
+     'Freidora de aire digital para preparar diferentes comidas.',
+     'Capacidad de 8.5 litros, panel táctil y 12 funciones.',
+     99999.00, 50.00, 'Cocina', 'Novohome', 10),
+
+    ('PRO00005', 'Freidora de aire Philips HD9255/30',
+     'Freidora de aire Philips Serie 5000.',
+     'Tecnología Rapid Air para cocinar con menos aceite.',
+     217509.00, 0.00, 'Cocina', 'Philips', 6),
+
+    ('PRO00006', 'Lámpara LED Philips 14W E27',
+     'Lámpara LED Philips de bajo consumo.',
+     'Potencia de 14W, luz fría y rosca E27.',
+     3442.40, 0.00, 'Iluminación', 'Philips', 15),
+
+    -- INDUMENTARIA
+
+    ('PRO00007', 'Zapatillas Adidas VL Court 3.0',
+     'Zapatillas Adidas de estilo urbano.',
+     'Diseño casual para uso cotidiano. Modelo VL Court 3.0.',
+     129999.00, 0.00, 'Calzado', 'Adidas', 9),
+
+    ('PRO00008', 'Zapatillas Adidas Run 76/26',
+     'Zapatillas Adidas de estilo deportivo.',
+     'Modelo Run 76/26 para uso diario.',
+     82104.00, 36.00, 'Calzado', 'Adidas', 11),
+
+    ('PRO00009', 'Zapatillas Adidas Lite Racer 4.0',
+     'Zapatillas Adidas livianas de diseño deportivo.',
+     'Modelo Lite Racer 4.0 para uso cotidiano.',
+     99999.00, 0.00, 'Calzado', 'Adidas', 7),
+
+    -- DEPORTES
+
+    ('PRO00010', 'Botines Nike Tiempo Legend 10 Club',
+     'Botines Nike para fútbol.',
+     'Modelo Tiempo Legend 10 Club para césped natural.',
+     71999.00, 40.00, 'Fútbol', 'Nike', 10),
+
+    ('PRO00011', 'Botines Nike Mercurial Vapor 16 Club',
+     'Botines Nike de diseño deportivo.',
+     'Modelo Mercurial Vapor 16 Club para fútbol.',
+     96599.00, 31.00, 'Fútbol', 'Nike', 8),
+
+    ('PRO00012', 'Pelota Adidas Fútbol AFA26',
+     'Pelota Adidas para fútbol.',
+     'Modelo AFA26, tamaño 4.',
+     79999.00, 0.00, 'Fútbol', 'Adidas', 12),
+
+    -- BELLEZA
+
+    ('PRO00013', 'Hidratante Garnier Toque Seco',
+     'Crema hidratante facial antiimperfecciones.',
+     'Con ácido salicílico. Presentación de 85 ml.',
+     17610.00, 23.00, 'Cuidado facial', 'Garnier', 15),
+
+    ('PRO00014', 'Kit Garnier Fructis Probióticos',
+     'Kit de cuidado capilar Garnier.',
+     'Incluye shampoo, acondicionador y crema.',
+     16182.00, 40.00, 'Cuidado capilar', 'Garnier', 10),
+
+    ('PRO00015', 'Gel Limpiador Garnier Antiimperfecciones',
+     'Gel limpiador facial Garnier.',
+     'Con ácido salicílico. Presentación de 250 ml.',
+     23402.00, 6.00, 'Cuidado facial', 'Garnier', 9)
+
+),
+
+insertados AS (
+
+    INSERT INTO producto (
+        codproducto,
+        subcategoriaid,
+        marcaid,
+        nombre,
+        descripcion,
+        detalles,
+        precio,
+        porcentajedescuento,
+        estado
+    )
+
+    SELECT
+        d.column1,
+        s.idsubcategoria,
+        m.idmarca,
+        d.column2,
+        d.column3,
+        d.column4,
+        d.column5,
+        d.column6,
+        TRUE
+
+    FROM datos d
+
+    INNER JOIN subcategoria s
+        ON LOWER(s.nombre) = LOWER(d.column7)
+
+    INNER JOIN marca m
+        ON LOWER(m.nombre) = LOWER(d.column8)
+
+    RETURNING idproducto, codproducto
+
+)
+
+INSERT INTO stock (
+    productoid,
+    cantidaddisponible
+)
+
+SELECT
+    i.idproducto,
+    d.column9
+
+FROM insertados i
+
+INNER JOIN datos d
+    ON d.column1 = i.codproducto;
+
+COMMIT;
+
+
+SELECT
+    p.idproducto,
+    p.codproducto,
+    p.nombre,
+    c.nombre AS categoria,
+    s.nombre AS subcategoria,
+    m.nombre AS marca,
+    p.precio,
+    p.porcentajedescuento,
+    st.cantidaddisponible AS stock
+FROM producto p
+INNER JOIN subcategoria s
+    ON p.subcategoriaid = s.idsubcategoria
+INNER JOIN categoria c
+    ON s.categoriaid = c.idcategoria
+INNER JOIN marca m
+    ON p.marcaid = m.idmarca
+INNER JOIN stock st
+    ON p.idproducto = st.productoid
+ORDER BY p.idproducto;

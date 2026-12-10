@@ -1,18 +1,28 @@
 import "./HomeSections.css";
 import { useEffect, useState } from "react";
 import { obtenerSeccionesHome } from "../../services/seccionService";
+import * as beneficioService from "../../services/beneficioService";
+import * as marcasService from "../../services/marcaService";
 import HomeSection from "./HomeSection";
 
 function HomeSections() {
   const [secciones, setSecciones] = useState([]);
+  const [beneficios, setBeneficios] = useState([]);
+  const [marcas, setMarcas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function cargarSecciones() {
+    async function cargarDatosHome() {
       try {
-        const data = await obtenerSeccionesHome();
-        setSecciones(data);
+        const [dataSecciones, dataBeneficios, dataMarcas] = await Promise.all([
+          obtenerSeccionesHome(),
+          beneficioService.obtenerBeneficiosHome(),
+          marcasService.obtenerMarcasHome(),
+        ]);
+        setSecciones(dataSecciones);
+        setBeneficios(dataBeneficios);
+        setMarcas(dataMarcas);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -20,7 +30,7 @@ function HomeSections() {
       }
     }
 
-    cargarSecciones();
+    cargarDatosHome();
   }, []);
 
   if (loading) return <p>Cargando secciones...</p>;
@@ -41,7 +51,12 @@ function HomeSections() {
   return (
     <div>
       {seccionesParaMostrar.map((seccion) => (
-        <HomeSection key={seccion.idseccion} seccion={seccion} />
+        <HomeSection
+          key={seccion.idseccion}
+          seccion={seccion}
+          beneficios={beneficios}
+          marcas={marcas}
+        />
       ))}
     </div>
   );

@@ -1,0 +1,17 @@
+.brand-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+
+  border-radius: 5px;
+  overflow: hidden;
+
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  overflow-x: auto;
+}

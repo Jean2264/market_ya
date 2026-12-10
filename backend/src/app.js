@@ -10,6 +10,7 @@ const cors = require("cors");
 const categoriaRoutes = require("./routes/categoria.routes");
 const beneficioRoutes = require("./routes/beneficio.routes");
 const seccionRoutes = require("./routes/seccion.routes");
+const marcaRoutes = require("./routes/marca.routes");
 const manejarError = require("./middlewares/error.middlewares");
 
 //creo la aplicacion express
@@ -34,6 +35,7 @@ app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 app.use("/api/categorias", categoriaRoutes);
 app.use("/api/beneficios", beneficioRoutes);
 app.use("/api/secciones", seccionRoutes);
+app.use("/api/marcas", marcaRoutes);
 
 //agregamos temporalmente una prueba para saber si nos podemos conectar a postgreSQL
 

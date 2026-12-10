@@ -1,7 +1,9 @@
 import "./HomeSection.css";
 import ProductSection from "./ProductSection";
+import BenefitCarousel from "../beneficios/BenefitCarousel";
+import BrandCarousel from "../brands/BrandCarousel";
 
-function HomeSection({ seccion }) {
+function HomeSection({ seccion, beneficios, marcas }) {
   switch (seccion.tipo) {
     case "CARRUSEL_PRINCIPAL":
       return (
@@ -15,7 +17,7 @@ function HomeSection({ seccion }) {
       return (
         <section className="home-section">
           <h2>{seccion.titulo}</h2>
-          <p>Aquí irá la sección de beneficios</p>
+          <BenefitCarousel beneficios={beneficios} />
         </section>
       );
 
@@ -23,7 +25,7 @@ function HomeSection({ seccion }) {
       return (
         <section className="home-section">
           <h2>{seccion.titulo}</h2>
-          <p>Aquí irá la sección de marcas</p>
+          <BrandCarousel marcas={marcas} />
         </section>
       );
 
