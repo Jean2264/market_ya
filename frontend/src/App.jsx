@@ -1,8 +1,14 @@
 import "./styles/global.css";
 import PublicRoutes from "./routes/PublicRoutes";
+import AdminRoutes from "./routes/AdminRoutes";
 
 function App() {
-  return <PublicRoutes />;
+  return (
+    <>
+      <PublicRoutes />
+      <AdminRoutes />
+    </>
+  );
 }
 
 export default App;

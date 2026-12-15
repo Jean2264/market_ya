@@ -2,16 +2,60 @@
   position: relative;
   width: 100%;
   max-width: 1080px;
+  padding: 15px 0;
+
+  background: var(--color-surface);
+  border-radius: 12px;
+}
+
+.brand-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  padding: 10px 15px;
+
+  overflow-x: auto;
+  scroll-behavior: smooth;
+
+  scrollbar-width: none;
+}
+
+.brand-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  width: 36px;
+  height: 36px;
 
   display: flex;
   align-items: center;
-  flex-direction: row;
+  justify-content: center;
 
-  border-radius: 5px;
-  overflow: hidden;
+  border: none;
+  border-radius: 50%;
 
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
-  overflow-x: auto;
+  cursor: pointer;
+}
+
+.brand-arrow-left {
+  left: 8px;
+}
+
+.brand-arrow-right {
+  right: 8px;
+}
+
+.brand-arrow:hover {
+  background: #f2f2f2;
 }

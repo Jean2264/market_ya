@@ -7,6 +7,8 @@ function PublicRoutes() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
       </Route>
+
+      <Route path="*" element={null} />
     </Routes>
   );
 }
