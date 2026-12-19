@@ -1,0 +1,76 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Botones generales */
+
+.pagination-page,
+.pagination-arrow {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #64748b;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+
+.pagination-page:hover:not(.active),
+.pagination-arrow:hover:not(:disabled) {
+  background-color: #e0f2fe;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+/* Página activa */
+
+.pagination-page.active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Flechas deshabilitadas */
+
+.pagination-arrow:disabled {
+  background-color: #f8fafc;
+  color: #cbd5e1;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+/* Puntos suspensivos */
+
+.pagination-dots {
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+  font-size: 14px;
+  user-select: none;
+}
+
+/* Accesibilidad */
+
+.pagination button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

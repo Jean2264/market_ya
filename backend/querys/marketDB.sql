@@ -171,10 +171,93 @@ CREATE TABLE producto (
     nombre VARCHAR(100) NOT NULL,
     descripcion VARCHAR(200),
     detalles VARCHAR(500),
+	modelo VARCHAR(100) NULL,
     precio NUMERIC(10,2) NOT NULL,
     porcentajedescuento NUMERIC(5,2),
     estado BOOLEAN NOT NULL DEFAULT TRUE,
     fechaalta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE atributo (
+    id_atributo SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    tipo_dato VARCHAR(20) NOT NULL
+);
+
+
+
+INSERT INTO atributo (nombre, tipo_dato) VALUES
+
+-- Características generales
+('Color', 'texto'),
+('Material', 'texto'),
+('Peso', 'decimal'),
+('Alto', 'decimal'),
+('Ancho', 'decimal'),
+('Largo', 'decimal'),
+('Profundidad', 'decimal'),
+('Diámetro', 'decimal'),
+('Tamaño', 'texto'),
+('Forma', 'texto'),
+
+-- Dimensiones y capacidad
+('Capacidad', 'decimal'),
+('Volumen', 'decimal'),
+('Espesor', 'decimal'),
+('Longitud', 'decimal'),
+('Superficie', 'decimal'),
+
+-- Información comercial y presentación
+('Contenido neto', 'texto'),
+('Unidades por paquete', 'numero'),
+('Cantidad por envase', 'numero'),
+('Presentación', 'texto'),
+('Origen', 'texto'),
+('Garantía', 'texto'),
+
+-- Indumentaria y accesorios
+('Género', 'texto'),
+('Talle', 'texto'),
+('Edad recomendada', 'texto'),
+('Estilo', 'texto'),
+('Temporada', 'texto'),
+
+-- Electrónica y tecnología
+('Conectividad', 'texto'),
+('Compatibilidad', 'texto'),
+('Alimentación', 'texto'),
+('Potencia', 'decimal'),
+('Voltaje', 'decimal'),
+('Frecuencia', 'decimal'),
+('Resolución', 'texto'),
+
+-- Características adicionales
+('Acabado', 'texto'),
+('Textura', 'texto'),
+('Tipo de uso', 'texto'),
+('Resistencia al agua', 'booleano'),
+('Impermeable', 'booleano'),
+('Recargable', 'booleano'),
+('Incluye accesorios', 'booleano')
+ON CONFLICT (nombre) DO NOTHING;
+
+
+
+
+CREATE TABLE producto_atributo (
+    id_producto_atributo SERIAL PRIMARY KEY,
+    id_producto INT NOT NULL,
+    id_atributo INT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    valor TEXT NOT NULL,
+
+    CONSTRAINT fk_producto_atributo_producto
+        FOREIGN KEY (id_producto)
+        REFERENCES producto(idproducto),
+
+    CONSTRAINT fk_producto_atributo_atributo
+        FOREIGN KEY (id_atributo)
+        REFERENCES atributo(id_atributo)
 );
 
 select * from producto
@@ -187,6 +270,8 @@ CREATE TABLE imagenproducto (
     orden INTEGER,
     estado BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+
 
 select * from imagenproducto
 
