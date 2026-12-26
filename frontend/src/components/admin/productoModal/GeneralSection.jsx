@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function GeneralSection({ mode = "create" }) {
+function GeneralSection({ mode = "create", producto, onChange }) {
   const [errors, setErrors] = useState({});
 
   const esCreacion = mode === "create";
@@ -9,6 +9,7 @@ function GeneralSection({ mode = "create" }) {
 
   const claseInput = (name) =>
     `producto-input ${errors[name] ? "is-invalid" : ""}`;
+
   return (
     <section className="general-section">
       <h2>Información general</h2>
@@ -22,6 +23,25 @@ function GeneralSection({ mode = "create" }) {
             <input
               className={claseInput("codigoProducto")}
               name="codigoProducto"
+              type="text"
+              autoComplete="off"
+              placeholder="se autocompleta"
+              value={producto.codigoProducto}
+              onChange={(e) => onChange("codigoProducto", e.target.value)}
+            />
+          </span>
+        </label>
+        <label className="producto-label">
+          <span>
+            Nombre{" "}
+            <input
+              className={claseInput("nombre")}
+              name="nombre"
+              type="text"
+              autoComplete="off"
+              placeholder="se autocompleta"
+              value={producto.nombre}
+              onChange={(e) => onChange("nombre", e.target.value)}
             />
           </span>
         </label>

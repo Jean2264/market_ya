@@ -11,6 +11,23 @@ function ProductoModal({ onClose }) {
   const [pasoActual, setPasoActual] = useState("general");
   const [pasosHabilitados, setPasosHabilitados] = useState(["general"]);
 
+  const [producto, setProducto] = useState({
+    codigoProducto: "",
+    nombre: "",
+    modelo: "",
+    descripcion: "",
+    categoria: "",
+    subcategoria: "",
+    marca: "",
+  });
+
+  const actualizarProducto = (campo, valor) => {
+    setProducto((prev) => ({
+      ...prev,
+      [campo]: valor,
+    }));
+  };
+
   const pasos = [
     { id: "general", titulo: "General" },
     { id: "caracteristicas", titulo: "Caracteristicas" },
@@ -27,7 +44,9 @@ function ProductoModal({ onClose }) {
   const renderizarSeccion = () => {
     switch (pasoActual) {
       case "general":
-        return <GeneralSection />;
+        return (
+          <GeneralSection producto={producto} onChange={actualizarProducto} />
+        );
 
       case "caracteristicas":
         return <CaracteristicasSection />;
