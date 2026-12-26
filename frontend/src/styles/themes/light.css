@@ -1,31 +1,66 @@
 :root {
-  /* Colores default*/
-  --color-background: #f7f7f7;
-  --color-button-card: rgba(255, 255, 255, 0.18);
-  --color-shadow-button-card: 2px solid rgb(255, 255, 255, 0.2);
-  --color-surface: #ffffff;
-  --color-surface-secundary: #f7f8fa;
+  /* ========================================
+     COLORES PRINCIPALES - MARKETYA
+  ======================================== */
+
   --color-primary: #2563eb;
+  --color-primary-dark: #1e3a5f;
+  --color-primary-light: #e0f2fe;
   --color-select: #1e56cd;
+
+  /* ========================================
+     FONDOS Y SUPERFICIES
+  ======================================== */
+
+  --color-background: #f5f8fc;
+  --color-surface: #ffffff;
+  --color-surface-secundary: #f1f5f9;
   --color-white-secundary: #fdf8f2;
-  --color-text: #1f2937;
+
+  /* ========================================
+     TEXTOS
+  ======================================== */
+
+  --color-text: #1e293b;
   --color-text-readonly: #495668;
-  --color-text-secondary: #3c3c3c;
-  --color-border: #ececec;
-  --color-success: #5cb85c;
-  --color-search: #111827;
-  --color-card-secundary: #022a64;
-  --color-disable: #5b6273;
+  --color-text-secondary: #64748b;
   --color-text-search: #f9fafb;
   --color-text-card: #f9fafb;
-  --color-background-success: #ebffeb;
 
-  /*search box*/
+  /* ========================================
+     ESTADOS
+  ======================================== */
+
+  --color-success: #10b981;
+  --color-background-success: #ebffeb;
+  --color-disable: #5b6273;
+
+  /* ========================================
+     BORDES Y SOMBRAS
+  ======================================== */
+
+  --color-border: #e2e8f0;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* ========================================
+     TARJETAS
+  ======================================== */
+
+  --color-button-card: rgba(255, 255, 255, 0.18);
+  --color-shadow-button-card: 2px solid rgba(255, 255, 255, 0.2);
+  --color-card-secundary: #022a64;
+
+  /* ========================================
+     BUSCADOR
+  ======================================== */
+
+  --color-search: #111827;
   --color-search-box: #ffffff;
-  --color-serch-box-hover: #f1f5f9;
+  --color-search-box-hover: #f1f5f9;
   --color-search-box-border: #e5e7eb;
   --color-button-search: #0c0c0c;
   --color-button-search-disabled: #04040482;
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  /* Compatibilidad con el nombre anterior */
+  --color-serch-box-hover: var(--color-search-box-hover);
 }

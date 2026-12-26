@@ -1,0 +1,99 @@
+.producto-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-self: center;
+
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.45);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.producto-modal {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+  margin: 0 auto;
+
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  background-color: #ffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+
+  box-shadow: 0 20px 50px rgba(15 23, 42, 0.2);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.producto-modal-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background-color: var(--color-primary);
+  color: #ffff;
+  padding: 10px;
+}
+
+.header-titulo h2 {
+  display: flex;
+  gap: 5px;
+}
+
+.close {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffff;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.close:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+.close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.producto-modal-steps {
+  display: flex;
+  padding: 1rem;
+  justify-content: row;
+  gap: 2rem;
+}
+.step {
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  gap: 4px;
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.step.activo {
+  background-color: #e0f2fe;
+  color: #2563eb;
+}

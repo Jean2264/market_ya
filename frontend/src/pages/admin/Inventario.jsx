@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import SearchBar from "../../components/common/SearchBar";
 import DataTable from "../../components/admin/DataTable";
 import Pagination from "../../components/admin/Pagination";
-
+import ProductoModal from "../../components/admin/productoModal/ProductoModal";
 // Productos de prueba
 const productosIniciales = [
   {
@@ -90,6 +90,7 @@ const productosIniciales = [
 ];
 
 function Inventario() {
+  const [modalAbierto, setModalAbierto] = useState(false);
   const [productos] = useState(productosIniciales);
   const [busqueda, setBusqueda] = useState("");
   const [paginaActual, setPaginaActual] = useState(1);
@@ -97,6 +98,14 @@ function Inventario() {
   const [productosPorPagina, setProductosPorPagina] = useState(10);
 
   const tablaRef = useRef(null);
+
+  const abrirModal = () => {
+    setModalAbierto(true);
+  };
+
+  const cerrarModal = () => {
+    setModalAbierto(false);
+  };
 
   // Buscar productos
   const productosFiltrados = productos.filter((producto) => {
@@ -267,7 +276,11 @@ function Inventario() {
         />
 
         <div className="inventory-actions">
-          <button className="btn-add-product" type="button">
+          <button
+            className="btn-add-product"
+            type="button"
+            onClick={abrirModal}
+          >
             <i className="bi bi-plus-lg"></i>
             Agregar producto
           </button>
@@ -300,6 +313,7 @@ function Inventario() {
           onPageChange={setPaginaActual}
         />
       </div>
+      {modalAbierto && <ProductoModal onClose={cerrarModal} />}
     </div>
   );
 }
