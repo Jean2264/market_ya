@@ -14,6 +14,27 @@ async function obtenerMarcasHome(req, res) {
   }
 }
 
+async function obtenerMarcasPaginadas(req, res) {
+  try {
+    const { page, limit, search } = req.query;
+
+    const marcas = await marcaService.obtenerMarcasPaginadas(
+      page,
+      limit,
+      search,
+    );
+
+    res.json(marcas);
+  } catch (error) {
+    console.error("Error al obtener marcas paginadas:", error);
+
+    res.status(500).json({
+      mensaje: "Error al obtener las marcas",
+    });
+  }
+}
+
 module.exports = {
   obtenerMarcasHome,
+  obtenerMarcasPaginadas,
 };
