@@ -6,5 +6,6 @@ const categoriaController = require("../controllers/categoria.controller");
 const router = express.Router();
 
 router.get("/home", categoriaController.obtenerCategoriasHome);
+router.get("/", categoriaController.obtenerCategoriasPaginadas);
 
 module.exports = router;

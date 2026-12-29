@@ -1,3 +1,6 @@
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
+
 CREATE TABLE beneficio (
     idbeneficio SERIAL PRIMARY KEY,
     titulo VARCHAR(100) NOT NULL,

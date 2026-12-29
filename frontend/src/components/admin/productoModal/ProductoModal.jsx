@@ -30,13 +30,37 @@ function ProductoModal({ onClose }) {
 
   const pasos = [
     { id: "general", titulo: "General" },
-    { id: "caracteristicas", titulo: "Caracteristicas" },
+    { id: "caracteristicas", titulo: "Características" },
     { id: "imagenes", titulo: "Imágenes" },
     { id: "inventario", titulo: "Inventario" },
   ];
+
   const cambiarPaso = (paso) => {
     setPasoActual(paso);
   };
+
+  const irAlPasoAnterior = () => {
+    const indiceActual = pasos.findIndex((paso) => paso.id === pasoActual);
+
+    if (indiceActual > 0) {
+      setPasoActual(pasos[indiceActual - 1].id);
+    }
+  };
+
+  const irAlSiguientePaso = () => {
+    const indiceActual = pasos.findIndex((paso) => paso.id === pasoActual);
+
+    if (indiceActual < pasos.length - 1) {
+      const siguientePaso = pasos[indiceActual + 1].id;
+
+      setPasosHabilitados((prev) =>
+        prev.includes(siguientePaso) ? prev : [...prev, siguientePaso],
+      );
+
+      setPasoActual(siguientePaso);
+    }
+  };
+
   const estaHabilitado = (pasoId) => {
     return pasosHabilitados.includes(pasoId);
   };
@@ -67,24 +91,28 @@ function ProductoModal({ onClose }) {
       <div
         className="producto-modal"
         role="dialog"
-        aria-label="true"
+        aria-modal="true"
         aria-labelledby="producto-modal-titulo"
       >
-        {/**Encabezado */}
         <header className="producto-modal-header">
           <div className="header-titulo">
             <h2 id="producto-modal-titulo">
-              <i className="bi bi-box-seam"></i>Nuevo Producto
+              <i className="bi bi-box-seam"></i>
+              Nuevo producto
             </h2>
 
-            <p>Completa la información del producto</p>
+            <p>Completá la información del producto</p>
           </div>
-          <button className="close" type="button" onClick={onClose}>
+
+          <button
+            className="close"
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar ventana"
+          >
             <i className="bi bi-x"></i>
           </button>
         </header>
-
-        {/**pestanias*/}
 
         <nav className="producto-modal-steps">
           {pasos.map((paso, index) => {
@@ -93,7 +121,6 @@ function ProductoModal({ onClose }) {
 
             return (
               <Fragment key={paso.id}>
-                {/* Tu botón */}
                 <button
                   type="button"
                   disabled={!habilitado}
@@ -105,7 +132,7 @@ function ProductoModal({ onClose }) {
                 </button>
 
                 {index < pasos.length - 1 && (
-                  <i className="bi bi-chevron-right"></i>
+                  <i className="bi bi-chevron-right step-separator"></i>
                 )}
               </Fragment>
             );
@@ -114,7 +141,38 @@ function ProductoModal({ onClose }) {
 
         <main className="producto-modal-content">{renderizarSeccion()}</main>
 
-        <footer className="producto-modal-footer"></footer>
+        <footer className="producto-modal-footer">
+          {pasoActual !== "general" && (
+            <button
+              type="button"
+              className="btn-anterior"
+              onClick={irAlPasoAnterior}
+            >
+              <i className="bi bi-arrow-left"></i>
+              Anterior
+            </button>
+          )}
+
+          <div className="footer-spacer"></div>
+
+          {pasoActual !== "inventario" && (
+            <button
+              type="button"
+              className="btn-siguiente"
+              onClick={irAlSiguientePaso}
+            >
+              Siguiente
+              <i className="bi bi-arrow-right"></i>
+            </button>
+          )}
+
+          {pasoActual === "inventario" && (
+            <button type="button" className="btn-guardar">
+              <i className="bi bi-check-lg"></i>
+              Guardar producto
+            </button>
+          )}
+        </footer>
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ async function obtenerMarcasPaginadas(page, limit, search) {
       SELECT COUNT(*) AS total
       FROM marca
       WHERE estado = TRUE
-      AND nombre ILIKE $1
+      AND unaccent(nombre) ILIKE unaccent($1)
     `,
     [`%${search}%`],
   );

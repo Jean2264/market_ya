@@ -19,8 +19,10 @@ function Combobox({
   disabled = false,
 
   selectedOptionFallback = null,
+
+  isOpen = false,
+  onOpenChange,
 }) {
-  const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
 
   const onSearchRef = useRef(onSearch);
@@ -82,7 +84,7 @@ function Combobox({
   const handleSelect = (option) => {
     onChange?.(getOptionValue(option));
 
-    setIsOpen(false);
+    onOpenChange?.(false);
     setSearch("");
     previousSearchRef.current = "";
   };
@@ -122,14 +124,12 @@ function Combobox({
       return;
     }
 
+    onOpenChange?.(!isOpen);
+
     if (isOpen) {
-      setIsOpen(false);
       setSearch("");
       previousSearchRef.current = "";
-      return;
     }
-
-    setIsOpen(true);
   };
 
   return (

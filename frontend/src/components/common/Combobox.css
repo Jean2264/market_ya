@@ -136,3 +136,19 @@
 
   text-align: center;
 }
+
+.combobox-control:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+.combobox-option:focus-visible {
+  outline: 2px solid var(--color-primary, #445ae0);
+  outline-offset: -2px;
+}
+
+.combobox-option:active {
+  background: #e0e7ff;
+}

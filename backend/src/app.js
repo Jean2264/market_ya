@@ -11,6 +11,7 @@ const categoriaRoutes = require("./routes/categoria.routes");
 const beneficioRoutes = require("./routes/beneficio.routes");
 const seccionRoutes = require("./routes/seccion.routes");
 const marcaRoutes = require("./routes/marca.routes");
+const subcategoriaRoutes = require("./routes/subcategoria.routes");
 const manejarError = require("./middlewares/error.middlewares");
 
 //creo la aplicacion express
@@ -33,6 +34,7 @@ app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 //declaro las rutas
 app.use("/api/categorias", categoriaRoutes);
+app.use("/api/subcategorias", subcategoriaRoutes);
 app.use("/api/beneficios", beneficioRoutes);
 app.use("/api/secciones", seccionRoutes);
 app.use("/api/marcas", marcaRoutes);

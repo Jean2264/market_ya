@@ -1,0 +1,130 @@
+.general-section {
+  width: 100%;
+}
+
+.general-section-header {
+  margin-bottom: 22px;
+}
+
+.general-section-header h2 {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.general-section-header p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* FORMULARIO */
+
+.general-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+
+  width: 100%;
+}
+
+/* LABELS */
+
+.producto-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  width: 100%;
+
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* INPUTS */
+
+.producto-input,
+.producto-textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #d9dce5;
+  border-radius: 8px;
+
+  background: #fff;
+  color: #334155;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.producto-input {
+  min-height: 42px;
+}
+
+.producto-input:focus,
+.producto-textarea:focus {
+  border-color: var(--color-primary, #445ae0);
+  box-shadow: 0 0 0 3px rgba(68, 90, 224, 0.1);
+}
+
+/* CÓDIGO AUTOMÁTICO */
+
+.producto-input:read-only {
+  background: #f8fafc;
+  color: #64748b;
+  cursor: default;
+}
+
+/* TEXTAREA */
+
+.producto-textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* DISABLED */
+
+.producto-input:disabled,
+.producto-textarea:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ERRORES */
+
+.producto-input.is-invalid {
+  border-color: #dc2626;
+}
+
+.producto-input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .general-section-header {
+    margin-bottom: 18px;
+  }
+
+  .general-section-content {
+    gap: 15px;
+  }
+}
